@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="리나 영단어" />
+  <meta name="theme-color" content="#f5f7f2" />
+  <title>리나의 영단어장</title>
+  <style>
+    :root {
+      --bg: #f6f8f5;
+      --surface: #ffffff;
+      --surface-soft: #eef3ec;
+      --text: #1c2420;
+      --muted: #5d6c63;
+      --accent: #2f7d5b;
+      --accent-soft: #e2f1ea;
+      --accent-hover: #256448;
+      --danger: #c74747;
+      --danger-soft: #faeaea;
+      --warn: #b86f18;
+      --border: #dce4de;
+      --radius: 16px;
+      --shadow: 0 2px 10px rgba(20, 40, 28, 0.05);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      line-height: 1.45;
+    }
+
+    .app {
+      max-width: 640px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .title-wrap h1 {
+      font-size: 21px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .title-wrap p {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .set-select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .stat .num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat.wrong .num {
+      color: var(--danger);
+    }
+
+    .stat .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .pill-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .word-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .word-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .word-card.done {
+      background: #f8fbf9;
+      opacity: 0.78;
+    }
+
+    .check-btn {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: transparent;
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .word-card.done .check-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .word-body {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .word-top {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .word-no {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .word-en {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .word-ko {
+      margin-top: 3px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .word-ko.hidden {
+      display: inline-block;
+      background: var(--surface-soft);
+      color: transparent;
+      border-radius: 6px;
+      padding: 1px 10px;
+      user-select: none;
+    }
+
+    .word-ko.hidden::after {
+      content: "뜻 보기";
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .speak-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--accent);
+      font-size: 19px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .speak-btn:active { transform: scale(0.95); }
+
+    .badge-wrong {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Quiz */
+    .quiz-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: var(--surface-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    .quiz-prompt {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .quiz-word {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .quiz-word.ko-prompt {
+      font-size: 21px;
+      line-height: 1.4;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 52px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .opt-btn.correct {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: #164b34;
+    }
+
+    .opt-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #842323;
+    }
+
+    .primary-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 50px;
+      margin-top: 14px;
+    }
+
+    .primary-btn:hover { background: var(--accent-hover); }
+
+    .secondary-btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 46px;
+      margin-top: 8px;
+    }
+
+    .empty-box {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+    }
+
+    .empty-box h3 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 18px;
+    }
+
+    .quiz-feedback {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 12px;
+      min-height: 20px;
+    }
+
+    .quiz-feedback.ok { color: var(--accent); }
+    .quiz-feedback.no { color: var(--danger); }
+
+    .result-score {
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--accent);
+      margin: 8px 0;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="title-wrap">
+        <h1 id="app-title">리나의 영단어장</h1>
+        <p id="app-subtitle">단어 카드 · 영어 발음 · 퀴즈 · 오답노트</p>
+      </div>
+    </header>
+
+    <select id="set-select" class="set-select" aria-label="단어 세트 선택"></select>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="num" id="stat-total">0</div>
+        <div class="label">전체 단어</div>
+      </div>
+      <div class="stat">
+        <div class="num" id="stat-done">0</div>
+        <div class="label">외움 완료</div>
+      </div>
+      <div class="stat wrong">
+        <div class="num" id="stat-wrong">0</div>
+        <div class="label">오답노트</div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="list">단어장</button>
+      <button class="tab-btn" data-tab="quiz">퀴즈</button>
+      <button class="tab-btn" data-tab="wrong">오답노트</button>
+    </div>
+
+    <main id="content"></main>
+    <p class="hint">외운 체크와 오답노트는 이 폰 브라우저에만 자동 저장돼요.</p>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "rina_vocab_progress_v1";
+
+    let data = { title: "리나의 영단어장", sets: [] };
+    let currentSetId = null;
+    let activeTab = "list";
+    let hideMeanings = false;
+    let filterMode = "all"; // all | todo
+    let revealedNos = new Set();
+
+    let quizState = null; // { mode: 'en2ko'|'ko2en', pool: [], index: 0, score: 0, wrong: [], answered: false, source: 'all'|'wrong' }
+
+    function loadProgress() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveProgress(progress) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+    function getSetProgress(setId) {
+      const all = loadProgress();
+      if (!all[setId]) all[setId] = { done: [], wrong: [] };
+      return all[setId];
+    }
+
+    function toggleDone(wordEn) {
+      const all = loadProgress();
+      if (!all[currentSetId]) all[currentSetId] = { done: [], wrong: [] };
+      const done = new Set(all[currentSetId].done || []);
+      if (done.has(wordEn)) done.delete(wordEn);
+      else done.add(wordEn);
+      all[currentSetId].done = Array.from(done);
+      saveProgress(all);
+      render();
+    }
+
+    function addWrong(wordEn) {
+      const all = loadProgress();
+      if (!all[currentSetId]) all[currentSetId] = { done: [], wrong: [] };
+      const wrong = new Set(all[currentSetId].wrong || []);
+      wrong.add(wordEn);
+      all[currentSetId].wrong = Array.from(wrong);
+      saveProgress(all);
+    }
+
+    function removeWrong(wordEn) {
+      const all = loadProgress();
+      if (!all[currentSetId]) all[currentSetId] = { done: [], wrong: [] };
+      const wrong = new Set(all[currentSetId].wrong || []);
+      wrong.delete(wordEn);
+      all[currentSetId].wrong = Array.from(wrong);
+      saveProgress(all);
+      render();
+    }
+
+    function clearWrong() {
+      const all = loadProgress();
+      if (!all[currentSetId]) all[currentSetId] = { done: [], wrong: [] };
+      all[currentSetId].wrong = [];
+      saveProgress(all);
+      render();
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) {
+        alert("이 브라우저에서는 음성 재생을 지원하지 않아요. 크롬이나 사파리에서 열어 보세요.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = 0.88;
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang === "en-US") || voices.find(v => v.lang.startsWith("en"));
+      if (enVoice) utter.voice = enVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function getCurrentSet() {
+      return data.sets.find(s => s.id === currentSetId) || data.sets[0];
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startQuiz(mode, source = "all") {
+      const set = getCurrentSet();
+      const prog = getSetProgress(set.id);
+      let pool = source === "wrong"
+        ? set.words.filter(w => (prog.wrong || []).includes(w.en))
+        : set.words.slice();
+      if (pool.length === 0) return;
+      quizState = {
+        mode,
+        source,
+        pool: shuffle(pool),
+        index: 0,
+        score: 0,
+        wrong: [],
+        answered: false,
+        lastCorrect: null,
+        selected: null,
+        options: []
+      };
+      buildOptions();
+      activeTab = "quiz";
+      updateTabs();
+      render();
+    }
+
+    function buildOptions() {
+      const set = getCurrentSet();
+      const target = quizState.pool[quizState.index];
+      const others = shuffle(set.words.filter(w => w.en !== target.en)).slice(0, 3);
+      quizState.options = shuffle([target, ...others]);
+    }
+
+    function answerQuiz(chosenEn) {
+      if (!quizState || quizState.answered) return;
+      const target = quizState.pool[quizState.index];
+      quizState.answered = true;
+      quizState.selected = chosenEn;
+      if (chosenEn === target.en) {
+        quizState.score += 1;
+        quizState.lastCorrect = true;
+        if (quizState.source === "wrong") removeWrong(target.en);
+      } else {
+        quizState.lastCorrect = false;
+        quizState.wrong.push(target);
+        addWrong(target.en);
+      }
+      render();
+    }
+
+    function nextQuestion() {
+      if (!quizState) return;
+      quizState.index += 1;
+      quizState.answered = false;
+      quizState.selected = null;
+      quizState.lastCorrect = null;
+      if (quizState.index < quizState.pool.length) {
+        buildOptions();
+      }
+      render();
+    }
+
+    function updateTabs() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === activeTab);
+      });
+    }
+
+    function updateStats() {
+      const set = getCurrentSet();
+      if (!set) return;
+      const prog = getSetProgress(set.id);
+      const doneCount = set.words.filter(w => (prog.done || []).includes(w.en)).length;
+      const wrongCount = set.words.filter(w => (prog.wrong || []).includes(w.en)).length;
+      document.getElementById("stat-total").textContent = set.words.length;
+      document.getElementById("stat-done").textContent = doneCount;
+      document.getElementById("stat-wrong").textContent = wrongCount;
+    }
+
+    function renderWordCard(w, isDone, isWrong, showWrongRemove = false) {
+      const card = document.createElement("div");
+      card.className = "word-card" + (isDone ? " done" : "");
+
+      const checkBtn = document.createElement("button");
+      checkBtn.className = "check-btn";
+      checkBtn.textContent = "✓";
+      checkBtn.title = isDone ? "외움 해제" : "외움 표시";
+      checkBtn.onclick = () => toggleDone(w.en);
+
+      const body = document.createElement("div");
+      body.className = "word-body";
+      const isHidden = hideMeanings && !revealedNos.has(w.no);
+      body.onclick = () => {
+        if (hideMeanings) {
+          if (revealedNos.has(w.no)) revealedNos.delete(w.no);
+          else revealedNos.add(w.no);
+          render();
+        } else {
+          speak(w.en);
+        }
+      };
+
+      const top = document.createElement("div");
+      top.className = "word-top";
+
+      const no = document.createElement("span");
+      no.className = "word-no";
+      no.textContent = w.no;
+
+      const en = document.createElement("span");
+      en.className = "word-en";
+      en.textContent = w.en;
+
+      top.append(no, en);
+      if (isWrong && !showWrongRemove) {
+        const b = document.createElement("span");
+        b.className = "badge-wrong";
+        b.textContent = "오답";
+        top.appendChild(b);
+      }
+
+      const ko = document.createElement("div");
+      ko.className = "word-ko" + (isHidden ? " hidden" : "");
+      ko.textContent = isHidden ? "" : w.ko;
+
+      body.append(top, ko);
+
+      const speakBtn = document.createElement("button");
+      speakBtn.className = "speak-btn";
+      speakBtn.textContent = "🔊";
+      speakBtn.title = "발음 듣기";
+      speakBtn.onclick = () => speak(w.en);
+
+      card.append(checkBtn, body, speakBtn);
+
+      if (showWrongRemove) {
+        const rmBtn = document.createElement("button");
+        rmBtn.className = "pill-btn";
+        rmBtn.textContent = "제외";
+        rmBtn.style.padding = "6px 10px";
+        rmBtn.onclick = () => removeWrong(w.en);
+        card.appendChild(rmBtn);
+      }
+
+      return card;
+    }
+
+    function renderList(container, set, prog) {
+      const toolbar = document.createElement("div");
+      toolbar.className = "toolbar";
+
+      const hideBtn = document.createElement("button");
+      hideBtn.className = "pill-btn" + (hideMeanings ? " active" : "");
+      hideBtn.textContent = hideMeanings ? "뜻 모두 보기" : "뜻 가리기";
+      hideBtn.onclick = () => {
+        hideMeanings = !hideMeanings;
+        revealedNos.clear();
+        render();
+      };
+
+      const filterBtn = document.createElement("button");
+      filterBtn.className = "pill-btn" + (filterMode === "todo" ? " active" : "");
+      filterBtn.textContent = filterMode === "todo" ? "전체 보기" : "안 외운 단어만";
+      filterBtn.onclick = () => {
+        filterMode = filterMode === "all" ? "todo" : "all";
+        render();
+      };
+
+      toolbar.append(hideBtn, filterBtn);
+      container.appendChild(toolbar);
+
+      const list = document.createElement("div");
+      list.className = "word-list";
+
+      const doneSet = new Set(prog.done || []);
+      const wrongSet = new Set(prog.wrong || []);
+      const words = filterMode === "todo"
+        ? set.words.filter(w => !doneSet.has(w.en))
+        : set.words;
+
+      if (words.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-box";
+        empty.innerHTML = "<h3>모두 외웠어요!</h3><p>퀴즈 탭에서 실력을 확인해 보세요.</p>";
+        container.appendChild(empty);
+        return;
+      }
+
+      words.forEach(w => {
+        list.appendChild(renderWordCard(w, doneSet.has(w.en), wrongSet.has(w.en)));
+      });
+      container.appendChild(list);
+    }
+
+    function renderQuiz(container, set, prog) {
+      if (!quizState) {
+        const box = document.createElement("div");
+        box.className = "quiz-box";
+        box.innerHTML = `
+          <div class="quiz-prompt">
+            <div style="font-size:18px;font-weight:800;margin-bottom:6px;">어떤 퀴즈로 연습할까요?</div>
+            <div style="font-size:14px;color:var(--muted);">틀린 단어는 자동으로 오답노트에 저장돼요.</div>
+          </div>
+        `;
+        const b1 = document.createElement("button");
+        b1.className = "primary-btn";
+        b1.textContent = `영단어 → 뜻 퀴즈 (${set.words.length}문제)`;
+        b1.onclick = () => startQuiz("en2ko", "all");
+
+        const b2 = document.createElement("button");
+        b2.className = "secondary-btn";
+        b2.textContent = `뜻 → 영단어 퀴즈 (${set.words.length}문제)`;
+        b2.onclick = () => startQuiz("ko2en", "all");
+
+        box.append(b1, b2);
+
+        const wrongCount = set.words.filter(w => (prog.wrong || []).includes(w.en)).length;
+        if (wrongCount > 0) {
+          const b3 = document.createElement("button");
+          b3.className = "secondary-btn";
+          b3.style.color = "var(--danger)";
+          b3.style.borderColor = "var(--danger)";
+          b3.textContent = `오답만 다시 풀기 (${wrongCount}문제)`;
+          b3.onclick = () => startQuiz("en2ko", "wrong");
+          box.appendChild(b3);
+        }
+
+        container.appendChild(box);
+        return;
+      }
+
+      if (quizState.index >= quizState.pool.length) {
+        const box = document.createElement("div");
+        box.className = "quiz-box";
+        box.style.textAlign = "center";
+        const total = quizState.pool.length;
+        const pct = Math.round((quizState.score / total) * 100);
+        box.innerHTML = `
+          <div style="font-size:15px;color:var(--muted);font-weight:700;">퀴즈 완료!</div>
+          <div class="result-score">${quizState.score} / ${total}</div>
+          <div style="font-size:14px;color:var(--muted);margin-bottom:10px;">정답률 ${pct}% · ${quizState.wrong.length > 0 ? `${quizState.wrong.length}개 오답노트에 저장됐어요.` : "완벽해요! 🎉"}</div>
+        `;
+
+        if (quizState.wrong.length > 0) {
+          const retryWrong = document.createElement("button");
+          retryWrong.className = "primary-btn";
+          retryWrong.textContent = `방금 틀린 ${quizState.wrong.length}개 바로 복습하기`;
+          retryWrong.onclick = () => startQuiz(quizState.mode, "wrong");
+          box.appendChild(retryWrong);
+        }
+
+        const restart = document.createElement("button");
+        restart.className = quizState.wrong.length > 0 ? "secondary-btn" : "primary-btn";
+        restart.textContent = "처음으로";
+        restart.onclick = () => {
+          quizState = null;
+          render();
+        };
+        box.appendChild(restart);
+        container.appendChild(box);
+        return;
+      }
+
+      const target = quizState.pool[quizState.index];
+      const box = document.createElement("div");
+      box.className = "quiz-box";
+
+      const meta = document.createElement("div");
+      meta.className = "quiz-meta";
+      meta.innerHTML = `<span>${quizState.index + 1} / ${quizState.pool.length}</span><span>점수 ${quizState.score}</span>`;
+
+      const bar = document.createElement("div");
+      bar.className = "progress-bar";
+      const fill = document.createElement("div");
+      fill.className = "progress-fill";
+      fill.style.width = `${((quizState.index) / quizState.pool.length) * 100}%`;
+      bar.appendChild(fill);
+
+      const prompt = document.createElement("div");
+      prompt.className = "quiz-prompt";
+
+      const wordDiv = document.createElement("div");
+      wordDiv.className = "quiz-word" + (quizState.mode === "ko2en" ? " ko-prompt" : "");
+      wordDiv.textContent = quizState.mode === "en2ko" ? target.en : target.ko;
+      prompt.appendChild(wordDiv);
+
+      if (quizState.mode === "en2ko" || quizState.answered) {
+        const sBtn = document.createElement("button");
+        sBtn.className = "pill-btn";
+        sBtn.textContent = "🔊 발음 듣기";
+        sBtn.onclick = () => speak(target.en);
+        prompt.appendChild(sBtn);
+      }
+
+      const optionsDiv = document.createElement("div");
+      optionsDiv.className = "options";
+      quizState.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = quizState.mode === "en2ko" ? opt.ko : opt.en;
+        if (quizState.answered) {
+          if (opt.en === target.en) btn.classList.add("correct");
+          else if (opt.en === quizState.selected) btn.classList.add("wrong");
+          btn.disabled = true;
+        } else {
+          btn.onclick = () => answerQuiz(opt.en);
+        }
+        optionsDiv.appendChild(btn);
+      });
+
+      box.append(meta, bar, prompt, optionsDiv);
+
+      if (quizState.answered) {
+        const fb = document.createElement("div");
+        fb.className = "quiz-feedback " + (quizState.lastCorrect ? "ok" : "no");
+        fb.textContent = quizState.lastCorrect
+          ? "정답이에요!"
+          : `오답 · 정답: ${target.en} (${target.ko})`;
+        box.appendChild(fb);
+
+        const nextBtn = document.createElement("button");
+        nextBtn.className = "primary-btn";
+        nextBtn.textContent = quizState.index + 1 === quizState.pool.length ? "결과 보기" : "다음 문제";
+        nextBtn.onclick = nextQuestion;
+        box.appendChild(nextBtn);
+      }
+
+      const quitBtn = document.createElement("button");
+      quitBtn.className = "secondary-btn";
+      quitBtn.textContent = "퀴즈 나가기";
+      quitBtn.onclick = () => {
+        quizState = null;
+        render();
+      };
+      box.appendChild(quitBtn);
+
+      container.appendChild(box);
+    }
+
+    function renderWrong(container, set, prog) {
+      const wrongSet = new Set(prog.wrong || []);
+      const doneSet = new Set(prog.done || []);
+      const words = set.words.filter(w => wrongSet.has(w.en));
+
+      if (words.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-box";
+        empty.innerHTML = "<h3>오답노트가 비어 있어요</h3><p>퀴즈에서 틀린 단어가 자동으로 여기에 모여요.</p>";
+        container.appendChild(empty);
+        return;
+      }
+
+      const toolbar = document.createElement("div");
+      toolbar.className = "toolbar";
+
+      const quizBtn = document.createElement("button");
+      quizBtn.className = "pill-btn active";
+      quizBtn.textContent = `오답 ${words.length}개 다시 풀기`;
+      quizBtn.onclick = () => startQuiz("en2ko", "wrong");
+
+      const clearBtn = document.createElement("button");
+      clearBtn.className = "pill-btn";
+      clearBtn.textContent = "전체 비우기";
+      clearBtn.onclick = () => {
+        if (confirm("이 세트의 오답노트를 모두 비울까요?")) clearWrong();
+      };
+
+      toolbar.append(quizBtn, clearBtn);
+      container.appendChild(toolbar);
+
+      const list = document.createElement("div");
+      list.className = "word-list";
+      words.forEach(w => {
+        list.appendChild(renderWordCard(w, doneSet.has(w.en), true, true));
+      });
+      container.appendChild(list);
+    }
+
+    function render() {
+      const set = getCurrentSet();
+      if (!set) return;
+      updateStats();
+      const prog = getSetProgress(set.id);
+      const container = document.getElementById("content");
+      container.innerHTML = "";
+      if (activeTab === "list") renderList(container, set, prog);
+      else if (activeTab === "quiz") renderQuiz(container, set, prog);
+      else renderWrong(container, set, prog);
+    }
+
+    function initSelectors() {
+      const select = document.getElementById("set-select");
+      select.innerHTML = "";
+      data.sets.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.id;
+        opt.textContent = s.title;
+        select.appendChild(opt);
+      });
+      if (!currentSetId && data.sets.length > 0) currentSetId = data.sets[0].id;
+      select.value = currentSetId;
+      select.onchange = () => {
+        currentSetId = select.value;
+        quizState = null;
+        revealedNos.clear();
+        render();
+      };
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        activeTab = btn.dataset.tab;
+        updateTabs();
+        render();
+      };
+    });
+
+    async function boot() {
+      try {
+        const res = await fetch("./words.json?v=" + Date.now());
+        if (!res.ok) throw new Error("fetch failed");
+        data = await res.json();
+        document.getElementById("app-title").textContent = data.title || "리나의 영단어장";
+        initSelectors();
+        render();
+      } catch (e) {
+        document.getElementById("content").innerHTML =
+          '<div class="empty-box"><h3>단어 목록을 불러오지 못했어요</h3><p>같은 폴더에 words.json 파일이 있는지 확인해 주세요.</p></div>';
+      }
+    }
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+    boot();
+  </script>
+</body>
+</html>
