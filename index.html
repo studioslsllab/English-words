@@ -19,7 +19,6 @@
       --accent-hover: #256448;
       --danger: #c74747;
       --danger-soft: #faeaea;
-      --warn: #b86f18;
       --border: #dce4de;
       --radius: 16px;
       --shadow: 0 2px 10px rgba(20, 40, 28, 0.05);
@@ -97,9 +96,7 @@
       color: var(--accent);
     }
 
-    .stat.wrong .num {
-      color: var(--danger);
-    }
+    .stat.wrong .num { color: var(--danger); }
 
     .stat .label {
       font-size: 12px;
@@ -278,7 +275,47 @@
       border-radius: 999px;
     }
 
-    /* Quiz */
+    /* Mode Menu Cards */
+    .mode-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mode-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .mode-card-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .mode-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .mode-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Study / Quiz Box */
     .quiz-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -294,7 +331,7 @@
       font-size: 13px;
       color: var(--muted);
       font-weight: 600;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .progress-bar {
@@ -303,7 +340,7 @@
       background: var(--surface-soft);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .progress-fill {
@@ -314,14 +351,14 @@
 
     .quiz-prompt {
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .quiz-word {
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       word-break: break-word;
     }
 
@@ -330,42 +367,80 @@
       line-height: 1.4;
     }
 
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .quiz-sub {
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 600;
     }
 
-    .opt-btn {
+    .mem-controls {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1fr;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .reveal-card {
+      margin-top: 14px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--border);
+      background: var(--surface-soft);
+      padding: 22px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .reveal-card.open {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .reveal-hint {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .reveal-answer {
+      font-size: 22px;
+      font-weight: 800;
+      color: #164b34;
+      word-break: break-word;
+    }
+
+    .spell-input {
       width: 100%;
-      text-align: left;
       padding: 14px 16px;
       border-radius: 14px;
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 600;
-      cursor: pointer;
-      min-height: 52px;
-      transition: background 0.15s, border-color 0.15s;
+      outline: none;
     }
 
-    .opt-btn.correct {
-      background: var(--accent-soft);
+    .spell-input:focus {
       border-color: var(--accent);
+    }
+
+    .spell-input.ok {
+      border-color: var(--accent);
+      background: var(--accent-soft);
       color: #164b34;
     }
 
-    .opt-btn.wrong {
-      background: var(--danger-soft);
+    .spell-input.no {
       border-color: var(--danger);
+      background: var(--danger-soft);
       color: #842323;
     }
 
     .primary-btn {
       width: 100%;
-      padding: 14px 18px;
+      padding: 13px 16px;
       border: none;
       border-radius: 14px;
       background: var(--accent);
@@ -373,15 +448,15 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      min-height: 50px;
-      margin-top: 14px;
+      min-height: 48px;
+      margin-top: 10px;
     }
 
     .primary-btn:hover { background: var(--accent-hover); }
 
     .secondary-btn {
       width: 100%;
-      padding: 12px 16px;
+      padding: 12px 14px;
       border: 1px solid var(--border);
       border-radius: 14px;
       background: var(--surface);
@@ -391,6 +466,26 @@
       cursor: pointer;
       min-height: 46px;
       margin-top: 8px;
+    }
+
+    .danger-outline-btn {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--danger);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--danger);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 46px;
+      margin-top: 8px;
+    }
+
+    .btn-row .primary-btn,
+    .btn-row .secondary-btn,
+    .btn-row .danger-outline-btn {
+      margin-top: 0;
     }
 
     .empty-box {
@@ -414,6 +509,7 @@
       font-weight: 700;
       margin-top: 12px;
       min-height: 20px;
+      line-height: 1.5;
     }
 
     .quiz-feedback.ok { color: var(--accent); }
@@ -424,6 +520,13 @@
       font-weight: 900;
       color: var(--accent);
       margin: 8px 0;
+    }
+
+    .speed-row {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 10px;
     }
 
     .hint {
@@ -439,7 +542,7 @@
     <header>
       <div class="title-wrap">
         <h1 id="app-title">리나의 영단어장</h1>
-        <p id="app-subtitle">단어 카드 · 영어 발음 · 퀴즈 · 오답노트</p>
+        <p id="app-subtitle">암기 · 리콜 · 스펠 · 오답노트</p>
       </div>
     </header>
 
@@ -480,7 +583,10 @@
     let filterMode = "all"; // all | todo
     let revealedNos = new Set();
 
-    let quizState = null; // { mode: 'en2ko'|'ko2en', pool: [], index: 0, score: 0, wrong: [], answered: false, source: 'all'|'wrong' }
+    // Active quiz/study session
+    // { kind: 'memorize'|'recall'|'spell', dir: 'en2ko'|'ko2en', source: 'all'|'wrong', pool: [], index: 0, ... }
+    let session = null;
+    let autoPlayTimer = null;
 
     function loadProgress() {
       try {
@@ -538,18 +644,35 @@
       render();
     }
 
-    function speak(text) {
+    function stopAutoPlay() {
+      if (autoPlayTimer) {
+        clearTimeout(autoPlayTimer);
+        autoPlayTimer = null;
+      }
+      if (session && session.kind === "memorize") {
+        session.autoPlay = false;
+      }
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    }
+
+    function speak(text, rate = 0.88, onEnd = null) {
       if (!("speechSynthesis" in window)) {
-        alert("이 브라우저에서는 음성 재생을 지원하지 않아요. 크롬이나 사파리에서 열어 보세요.");
+        if (onEnd) setTimeout(onEnd, 900);
         return;
       }
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "en-US";
-      utter.rate = 0.88;
+      utter.rate = rate;
       const voices = window.speechSynthesis.getVoices();
       const enVoice = voices.find(v => v.lang === "en-US") || voices.find(v => v.lang.startsWith("en"));
       if (enVoice) utter.voice = enVoice;
+      if (onEnd) {
+        utter.onend = onEnd;
+        utter.onerror = onEnd;
+      }
       window.speechSynthesis.speak(utter);
     }
 
@@ -566,64 +689,148 @@
       return a;
     }
 
-    function startQuiz(mode, source = "all") {
+    function normalizeEn(s) {
+      return (s || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
+    // Split Korean meaning string into acceptable short keywords/phrases
+    function checkKoreanAnswer(userInput, targetKo) {
+      const cleaned = (userInput || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[\s,.;:()\[\]…]/g, "");
+      if (!cleaned) return false;
+
+      // Also compare against whole meaning
+      const fullNorm = targetKo
+        .toLowerCase()
+        .replace(/\([^)]*\)/g, "")
+        .replace(/[\s,.;:()\[\]…]/g, "");
+      if (cleaned === fullNorm) return true;
+
+      // Build candidate tokens split by ; ,
+      const parts = targetKo
+        .replace(/\([^)]*\)/g, "")
+        .split(/[;,]/)
+        .map(p => p.trim())
+        .filter(Boolean);
+
+      const candidates = new Set();
+      parts.forEach(p => {
+        candidates.add(p.toLowerCase().replace(/[\s…]/g, "").replace(/\[[^\]]*\]/g, ""));
+        // Variant including bracket content
+        candidates.add(p.toLowerCase().replace(/[\s…\[\]]/g, ""));
+        // Variant with bracket alternative replacing preceding syllable/word if simple
+        const m = p.match(/^(.+?)\[(.+?)\](.*)$/);
+        if (m) {
+          const [, before, inside, after] = m;
+          candidates.add((before + after).toLowerCase().replace(/[\s…]/g, ""));
+          candidates.add((inside + after).toLowerCase().replace(/[\s…]/g, ""));
+          candidates.add((before + inside + after).toLowerCase().replace(/[\s…]/g, ""));
+        }
+      });
+
+      if (candidates.has(cleaned)) return true;
+
+      // Accept if user entered a meaningful substring of at least 2 chars matching a candidate closely
+      for (const c of candidates) {
+        if (!c) continue;
+        if (c === cleaned) return true;
+        if (cleaned.length >= 2 && c.includes(cleaned)) return true;
+      }
+      return false;
+    }
+
+    function startSession(kind, dir = "en2ko", source = "all") {
+      stopAutoPlay();
       const set = getCurrentSet();
       const prog = getSetProgress(set.id);
       let pool = source === "wrong"
         ? set.words.filter(w => (prog.wrong || []).includes(w.en))
         : set.words.slice();
       if (pool.length === 0) return;
-      quizState = {
-        mode,
+
+      session = {
+        kind,
+        dir,
         source,
-        pool: shuffle(pool),
+        pool: kind === "memorize" ? pool : shuffle(pool),
         index: 0,
         score: 0,
         wrong: [],
+        revealed: false,
         answered: false,
         lastCorrect: null,
-        selected: null,
-        options: []
+        userAnswer: "",
+        rate: 0.88,
+        autoPlay: false
       };
-      buildOptions();
       activeTab = "quiz";
       updateTabs();
       render();
+
+      if (kind === "memorize") {
+        speak(session.pool[0].en, session.rate);
+      }
     }
 
-    function buildOptions() {
-      const set = getCurrentSet();
-      const target = quizState.pool[quizState.index];
-      const others = shuffle(set.words.filter(w => w.en !== target.en)).slice(0, 3);
-      quizState.options = shuffle([target, ...others]);
+    function runAutoPlayStep() {
+      if (!session || session.kind !== "memorize" || !session.autoPlay) return;
+      const word = session.pool[session.index];
+      if (!word) {
+        session.autoPlay = false;
+        render();
+        return;
+      }
+      speak(word.en, session.rate, () => {
+        if (!session || !session.autoPlay) return;
+        autoPlayTimer = setTimeout(() => {
+          if (!session || !session.autoPlay) return;
+          if (session.index < session.pool.length - 1) {
+            session.index += 1;
+            render();
+            runAutoPlayStep();
+          } else {
+            session.autoPlay = false;
+            render();
+          }
+        }, 1200);
+      });
     }
 
-    function answerQuiz(chosenEn) {
-      if (!quizState || quizState.answered) return;
-      const target = quizState.pool[quizState.index];
-      quizState.answered = true;
-      quizState.selected = chosenEn;
-      if (chosenEn === target.en) {
-        quizState.score += 1;
-        quizState.lastCorrect = true;
-        if (quizState.source === "wrong") removeWrong(target.en);
+    function submitSpellAnswer(raw) {
+      if (!session || session.answered) return;
+      const target = session.pool[session.index];
+      const ok = session.dir === "ko2en"
+        ? normalizeEn(raw) === normalizeEn(target.en)
+        : checkKoreanAnswer(raw, target.ko);
+
+      session.answered = true;
+      session.userAnswer = raw;
+      session.lastCorrect = ok;
+
+      if (ok) {
+        session.score += 1;
+        if (session.source === "wrong") removeWrong(target.en);
       } else {
-        quizState.lastCorrect = false;
-        quizState.wrong.push(target);
+        session.wrong.push(target);
         addWrong(target.en);
       }
       render();
     }
 
-    function nextQuestion() {
-      if (!quizState) return;
-      quizState.index += 1;
-      quizState.answered = false;
-      quizState.selected = null;
-      quizState.lastCorrect = null;
-      if (quizState.index < quizState.pool.length) {
-        buildOptions();
+    function markRecall(knewIt) {
+      if (!session || session.kind !== "recall") return;
+      const target = session.pool[session.index];
+      if (knewIt) {
+        session.score += 1;
+        if (session.source === "wrong") removeWrong(target.en);
+      } else {
+        session.wrong.push(target);
+        addWrong(target.en);
       }
+      session.index += 1;
+      session.revealed = false;
       render();
     }
 
@@ -748,7 +955,7 @@
       if (words.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty-box";
-        empty.innerHTML = "<h3>모두 외웠어요!</h3><p>퀴즈 탭에서 실력을 확인해 보세요.</p>";
+        empty.innerHTML = "<h3>모두 외웠어요!</h3><p>퀴즈 탭에서 암기 · 리콜 · 스펠로 복습해 보세요.</p>";
         container.appendChild(empty);
         return;
       }
@@ -759,99 +966,226 @@
       container.appendChild(list);
     }
 
-    function renderQuiz(container, set, prog) {
-      if (!quizState) {
-        const box = document.createElement("div");
-        box.className = "quiz-box";
-        box.innerHTML = `
-          <div class="quiz-prompt">
-            <div style="font-size:18px;font-weight:800;margin-bottom:6px;">어떤 퀴즈로 연습할까요?</div>
-            <div style="font-size:14px;color:var(--muted);">틀린 단어는 자동으로 오답노트에 저장돼요.</div>
-          </div>
+    function renderModeMenu(container, set, prog) {
+      const wrongCount = set.words.filter(w => (prog.wrong || []).includes(w.en)).length;
+      const grid = document.createElement("div");
+      grid.className = "mode-grid";
+
+      // 1. 암기 (음성 듣기)
+      const c1 = document.createElement("div");
+      c1.className = "mode-card";
+      c1.innerHTML = `
+        <div class="mode-card-head"><span style="font-size:20px;">🎧</span><span class="mode-title">암기 (음성 듣기)</span></div>
+        <p class="mode-desc">단어와 뜻을 보면서 영어 발음을 귀로 익혀요. 전체 자동 재생도 돼요.</p>
+      `;
+      const b1 = document.createElement("button");
+      b1.className = "primary-btn";
+      b1.style.marginTop = "0";
+      b1.textContent = `암기 시작 (${set.words.length}단어)`;
+      b1.onclick = () => startSession("memorize", "en2ko", "all");
+      c1.appendChild(b1);
+
+      // 2. 리콜 (가리고 내려서 정답 보기)
+      const c2 = document.createElement("div");
+      c2.className = "mode-card";
+      c2.innerHTML = `
+        <div class="mode-card-head"><span style="font-size:20px;">👀</span><span class="mode-title">리콜 (가리고 정답 보기)</span></div>
+        <p class="mode-desc">단어나 뜻을 가린 채 떠올려 보고, 아래 정답 칸을 눌러 확인해요.</p>
+      `;
+      const r2 = document.createElement("div");
+      r2.className = "btn-row";
+      const r2a = document.createElement("button");
+      r2a.className = "secondary-btn";
+      r2a.textContent = "영단어 보고 뜻";
+      r2a.onclick = () => startSession("recall", "en2ko", "all");
+      const r2b = document.createElement("button");
+      r2b.className = "secondary-btn";
+      r2b.textContent = "뜻 보고 영단어";
+      r2b.onclick = () => startSession("recall", "ko2en", "all");
+      r2.append(r2a, r2b);
+      c2.appendChild(r2);
+
+      // 3. 스펠 (단답형 주관식)
+      const c3 = document.createElement("div");
+      c3.className = "mode-card";
+      c3.innerHTML = `
+        <div class="mode-card-head"><span style="font-size:20px;">✍️</span><span class="mode-title">스펠 (단답형 주관식)</span></div>
+        <p class="mode-desc">직접 타이핑해서 채점해요. 틀린 단어는 자동으로 오답노트에 저장돼요.</p>
+      `;
+      const r3 = document.createElement("div");
+      r3.className = "btn-row";
+      const r3a = document.createElement("button");
+      r3a.className = "primary-btn";
+      r3a.textContent = "영단어 → 뜻";
+      r3a.onclick = () => startSession("spell", "en2ko", "all");
+      const r3b = document.createElement("button");
+      r3b.className = "primary-btn";
+      r3b.textContent = "뜻 → 영단어";
+      r3b.onclick = () => startSession("spell", "ko2en", "all");
+      r3.append(r3a, r3b);
+      c3.appendChild(r3);
+
+      grid.append(c1, c2, c3);
+
+      if (wrongCount > 0) {
+        const c4 = document.createElement("div");
+        c4.className = "mode-card";
+        c4.style.borderColor = "var(--danger)";
+        c4.innerHTML = `
+          <div class="mode-card-head"><span style="font-size:19px;">📌</span><span class="mode-title" style="color:var(--danger);">오답 집중 복습 (${wrongCount}단어)</span></div>
+          <p class="mode-desc">오답노트에 쌓인 단어만 모아서 다시 테스트해요.</p>
         `;
-        const b1 = document.createElement("button");
-        b1.className = "primary-btn";
-        b1.textContent = `영단어 → 뜻 퀴즈 (${set.words.length}문제)`;
-        b1.onclick = () => startQuiz("en2ko", "all");
-
-        const b2 = document.createElement("button");
-        b2.className = "secondary-btn";
-        b2.textContent = `뜻 → 영단어 퀴즈 (${set.words.length}문제)`;
-        b2.onclick = () => startQuiz("ko2en", "all");
-
-        box.append(b1, b2);
-
-        const wrongCount = set.words.filter(w => (prog.wrong || []).includes(w.en)).length;
-        if (wrongCount > 0) {
-          const b3 = document.createElement("button");
-          b3.className = "secondary-btn";
-          b3.style.color = "var(--danger)";
-          b3.style.borderColor = "var(--danger)";
-          b3.textContent = `오답만 다시 풀기 (${wrongCount}문제)`;
-          b3.onclick = () => startQuiz("en2ko", "wrong");
-          box.appendChild(b3);
-        }
-
-        container.appendChild(box);
-        return;
+        const r4 = document.createElement("div");
+        r4.className = "btn-row";
+        const w1 = document.createElement("button");
+        w1.className = "danger-outline-btn";
+        w1.textContent = "오답 리콜";
+        w1.onclick = () => startSession("recall", "ko2en", "wrong");
+        const w2 = document.createElement("button");
+        w2.className = "danger-outline-btn";
+        w2.textContent = "오답 스펠";
+        w2.onclick = () => startSession("spell", "ko2en", "wrong");
+        r4.append(w1, w2);
+        c4.appendChild(r4);
+        grid.appendChild(c4);
       }
 
-      if (quizState.index >= quizState.pool.length) {
-        const box = document.createElement("div");
-        box.className = "quiz-box";
-        box.style.textAlign = "center";
-        const total = quizState.pool.length;
-        const pct = Math.round((quizState.score / total) * 100);
-        box.innerHTML = `
-          <div style="font-size:15px;color:var(--muted);font-weight:700;">퀴즈 완료!</div>
-          <div class="result-score">${quizState.score} / ${total}</div>
-          <div style="font-size:14px;color:var(--muted);margin-bottom:10px;">정답률 ${pct}% · ${quizState.wrong.length > 0 ? `${quizState.wrong.length}개 오답노트에 저장됐어요.` : "완벽해요! 🎉"}</div>
-        `;
+      container.appendChild(grid);
+    }
 
-        if (quizState.wrong.length > 0) {
-          const retryWrong = document.createElement("button");
-          retryWrong.className = "primary-btn";
-          retryWrong.textContent = `방금 틀린 ${quizState.wrong.length}개 바로 복습하기`;
-          retryWrong.onclick = () => startQuiz(quizState.mode, "wrong");
-          box.appendChild(retryWrong);
-        }
-
-        const restart = document.createElement("button");
-        restart.className = quizState.wrong.length > 0 ? "secondary-btn" : "primary-btn";
-        restart.textContent = "처음으로";
-        restart.onclick = () => {
-          quizState = null;
-          render();
-        };
-        box.appendChild(restart);
-        container.appendChild(box);
-        return;
-      }
-
-      const target = quizState.pool[quizState.index];
+    function renderMemorize(container) {
+      const target = session.pool[session.index];
       const box = document.createElement("div");
       box.className = "quiz-box";
 
       const meta = document.createElement("div");
       meta.className = "quiz-meta";
-      meta.innerHTML = `<span>${quizState.index + 1} / ${quizState.pool.length}</span><span>점수 ${quizState.score}</span>`;
+      meta.innerHTML = `<span>암기 · 음성 듣기</span><span>${session.index + 1} / ${session.pool.length}</span>`;
 
       const bar = document.createElement("div");
       bar.className = "progress-bar";
       const fill = document.createElement("div");
       fill.className = "progress-fill";
-      fill.style.width = `${((quizState.index) / quizState.pool.length) * 100}%`;
+      fill.style.width = `${((session.index + 1) / session.pool.length) * 100}%`;
       bar.appendChild(fill);
 
       const prompt = document.createElement("div");
       prompt.className = "quiz-prompt";
+      prompt.innerHTML = `
+        <div class="word-no" style="margin-bottom:6px;">#${target.no}</div>
+        <div class="quiz-word">${target.en}</div>
+        <div class="quiz-sub">${target.ko}</div>
+      `;
 
+      const listenBtn = document.createElement("button");
+      listenBtn.className = "primary-btn";
+      listenBtn.textContent = "🔊 발음 다시 듣기";
+      listenBtn.onclick = () => speak(target.en, session.rate);
+
+      const speedRow = document.createElement("div");
+      speedRow.className = "speed-row";
+      [
+        { label: "느리게", val: 0.68 },
+        { label: "보통", val: 0.88 },
+        { label: "빠르게", val: 1.08 }
+      ].forEach(sp => {
+        const b = document.createElement("button");
+        b.className = "pill-btn" + (session.rate === sp.val ? " active" : "");
+        b.textContent = sp.label;
+        b.onclick = () => {
+          session.rate = sp.val;
+          speak(target.en, session.rate);
+          render();
+        };
+        speedRow.appendChild(b);
+      });
+
+      const nav = document.createElement("div");
+      nav.className = "mem-controls";
+
+      const prevBtn = document.createElement("button");
+      prevBtn.className = "secondary-btn";
+      prevBtn.style.marginTop = "0";
+      prevBtn.textContent = "이전";
+      prevBtn.disabled = session.index === 0;
+      prevBtn.onclick = () => {
+        stopAutoPlay();
+        session.index -= 1;
+        render();
+        speak(session.pool[session.index].en, session.rate);
+      };
+
+      const autoBtn = document.createElement("button");
+      autoBtn.className = "pill-btn" + (session.autoPlay ? " active" : "");
+      autoBtn.style.borderRadius = "14px";
+      autoBtn.style.minHeight = "46px";
+      autoBtn.textContent = session.autoPlay ? "⏸ 정지" : "▶ 연속 재생";
+      autoBtn.onclick = () => {
+        if (session.autoPlay) {
+          stopAutoPlay();
+          render();
+        } else {
+          session.autoPlay = true;
+          render();
+          runAutoPlayStep();
+        }
+      };
+
+      const nextBtn = document.createElement("button");
+      nextBtn.className = "secondary-btn";
+      nextBtn.style.marginTop = "0";
+      nextBtn.textContent = "다음";
+      nextBtn.disabled = session.index >= session.pool.length - 1;
+      nextBtn.onclick = () => {
+        stopAutoPlay();
+        session.index += 1;
+        render();
+        speak(session.pool[session.index].en, session.rate);
+      };
+
+      nav.append(prevBtn, autoBtn, nextBtn);
+
+      const quitBtn = document.createElement("button");
+      quitBtn.className = "secondary-btn";
+      quitBtn.textContent = "목록으로 돌아가기";
+      quitBtn.onclick = () => {
+        stopAutoPlay();
+        session = null;
+        render();
+      };
+
+      box.append(meta, bar, prompt, listenBtn, speedRow, nav, quitBtn);
+      container.appendChild(box);
+    }
+
+    function renderRecall(container) {
+      if (session.index >= session.pool.length) {
+        renderResult(container, "리콜 완료!");
+        return;
+      }
+      const target = session.pool[session.index];
+      const box = document.createElement("div");
+      box.className = "quiz-box";
+
+      const meta = document.createElement("div");
+      meta.className = "quiz-meta";
+      meta.innerHTML = `<span>리콜 · ${session.dir === "en2ko" ? "영단어 → 뜻" : "뜻 → 영단어"}</span><span>${session.index + 1} / ${session.pool.length}</span>`;
+
+      const bar = document.createElement("div");
+      bar.className = "progress-bar";
+      const fill = document.createElement("div");
+      fill.className = "progress-fill";
+      fill.style.width = `${(session.index / session.pool.length) * 100}%`;
+      bar.appendChild(fill);
+
+      const prompt = document.createElement("div");
+      prompt.className = "quiz-prompt";
       const wordDiv = document.createElement("div");
-      wordDiv.className = "quiz-word" + (quizState.mode === "ko2en" ? " ko-prompt" : "");
-      wordDiv.textContent = quizState.mode === "en2ko" ? target.en : target.ko;
+      wordDiv.className = "quiz-word" + (session.dir === "ko2en" ? " ko-prompt" : "");
+      wordDiv.textContent = session.dir === "en2ko" ? target.en : target.ko;
       prompt.appendChild(wordDiv);
 
-      if (quizState.mode === "en2ko" || quizState.answered) {
+      if (session.dir === "en2ko" || session.revealed) {
         const sBtn = document.createElement("button");
         sBtn.className = "pill-btn";
         sBtn.textContent = "🔊 발음 듣기";
@@ -859,49 +1193,206 @@
         prompt.appendChild(sBtn);
       }
 
-      const optionsDiv = document.createElement("div");
-      optionsDiv.className = "options";
-      quizState.options.forEach(opt => {
-        const btn = document.createElement("button");
-        btn.className = "opt-btn";
-        btn.textContent = quizState.mode === "en2ko" ? opt.ko : opt.en;
-        if (quizState.answered) {
-          if (opt.en === target.en) btn.classList.add("correct");
-          else if (opt.en === quizState.selected) btn.classList.add("wrong");
-          btn.disabled = true;
-        } else {
-          btn.onclick = () => answerQuiz(opt.en);
-        }
-        optionsDiv.appendChild(btn);
-      });
+      const revealCard = document.createElement("div");
+      revealCard.className = "reveal-card" + (session.revealed ? " open" : "");
+      if (session.revealed) {
+        revealCard.innerHTML = `<div class="reveal-answer">${session.dir === "en2ko" ? target.ko : target.en}</div>`;
+      } else {
+        revealCard.innerHTML = `<div class="reveal-hint">여기를 눌러 정답 보기 ↓</div>`;
+      }
+      revealCard.onclick = () => {
+        session.revealed = !session.revealed;
+        if (session.revealed && session.dir === "ko2en") speak(target.en);
+        render();
+      };
 
-      box.append(meta, bar, prompt, optionsDiv);
+      box.append(meta, bar, prompt, revealCard);
 
-      if (quizState.answered) {
-        const fb = document.createElement("div");
-        fb.className = "quiz-feedback " + (quizState.lastCorrect ? "ok" : "no");
-        fb.textContent = quizState.lastCorrect
-          ? "정답이에요!"
-          : `오답 · 정답: ${target.en} (${target.ko})`;
-        box.appendChild(fb);
+      if (session.revealed) {
+        const row = document.createElement("div");
+        row.className = "btn-row";
+        row.style.marginTop = "14px";
 
-        const nextBtn = document.createElement("button");
-        nextBtn.className = "primary-btn";
-        nextBtn.textContent = quizState.index + 1 === quizState.pool.length ? "결과 보기" : "다음 문제";
-        nextBtn.onclick = nextQuestion;
-        box.appendChild(nextBtn);
+        const noBtn = document.createElement("button");
+        noBtn.className = "danger-outline-btn";
+        noBtn.textContent = "몰랐어요 (오답)";
+        noBtn.onclick = () => markRecall(false);
+
+        const okBtn = document.createElement("button");
+        okBtn.className = "primary-btn";
+        okBtn.textContent = "알았어요!";
+        okBtn.onclick = () => markRecall(true);
+
+        row.append(noBtn, okBtn);
+        box.appendChild(row);
       }
 
       const quitBtn = document.createElement("button");
       quitBtn.className = "secondary-btn";
-      quitBtn.textContent = "퀴즈 나가기";
+      quitBtn.textContent = "나가기";
       quitBtn.onclick = () => {
-        quizState = null;
+        session = null;
         render();
       };
       box.appendChild(quitBtn);
 
       container.appendChild(box);
+    }
+
+    function renderSpell(container) {
+      if (session.index >= session.pool.length) {
+        renderResult(container, "스펠 완료!");
+        return;
+      }
+      const target = session.pool[session.index];
+      const box = document.createElement("div");
+      box.className = "quiz-box";
+
+      const meta = document.createElement("div");
+      meta.className = "quiz-meta";
+      meta.innerHTML = `<span>스펠 · ${session.dir === "en2ko" ? "영단어 → 뜻" : "뜻 → 영단어"}</span><span>점수 ${session.score} · ${session.index + 1}/${session.pool.length}</span>`;
+
+      const bar = document.createElement("div");
+      bar.className = "progress-bar";
+      const fill = document.createElement("div");
+      fill.className = "progress-fill";
+      fill.style.width = `${(session.index / session.pool.length) * 100}%`;
+      bar.appendChild(fill);
+
+      const prompt = document.createElement("div");
+      prompt.className = "quiz-prompt";
+      const wordDiv = document.createElement("div");
+      wordDiv.className = "quiz-word" + (session.dir === "ko2en" ? " ko-prompt" : "");
+      wordDiv.textContent = session.dir === "en2ko" ? target.en : target.ko;
+      prompt.appendChild(wordDiv);
+
+      if (session.dir === "en2ko" || session.answered) {
+        const sBtn = document.createElement("button");
+        sBtn.className = "pill-btn";
+        sBtn.textContent = "🔊 발음 듣기";
+        sBtn.onclick = () => speak(target.en);
+        prompt.appendChild(sBtn);
+      }
+
+      const form = document.createElement("form");
+      const input = document.createElement("input");
+      input.type = "text";
+      input.autocomplete = "off";
+      input.autocapitalize = "none";
+      input.spellcheck = false;
+      input.className = "spell-input";
+      input.placeholder = session.dir === "en2ko"
+        ? "우리말 뜻을 입력하세요 (대표 뜻 하나만 써도 돼요)"
+        : "영어 단어를 입력하세요";
+      input.value = session.userAnswer || "";
+      if (session.answered) {
+        input.disabled = true;
+        input.classList.add(session.lastCorrect ? "ok" : "no");
+      }
+
+      form.appendChild(input);
+
+      if (!session.answered) {
+        const submitBtn = document.createElement("button");
+        submitBtn.type = "submit";
+        submitBtn.className = "primary-btn";
+        submitBtn.textContent = "정답 확인";
+        form.appendChild(submitBtn);
+
+        const passBtn = document.createElement("button");
+        passBtn.type = "button";
+        passBtn.className = "secondary-btn";
+        passBtn.textContent = "모르겠어요 (정답 보기)";
+        passBtn.onclick = () => submitSpellAnswer("");
+        form.appendChild(passBtn);
+
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          submitSpellAnswer(input.value);
+        };
+      } else {
+        form.onsubmit = (e) => e.preventDefault();
+      }
+
+      box.append(meta, bar, prompt, form);
+
+      if (session.answered) {
+        const fb = document.createElement("div");
+        fb.className = "quiz-feedback " + (session.lastCorrect ? "ok" : "no");
+        fb.textContent = session.lastCorrect
+          ? `정답이에요! (${target.en} · ${target.ko})`
+          : `정답: ${target.en} · ${target.ko}`;
+        box.appendChild(fb);
+
+        const nextBtn = document.createElement("button");
+        nextBtn.className = "primary-btn";
+        nextBtn.textContent = session.index + 1 === session.pool.length ? "결과 보기" : "다음 문제";
+        nextBtn.onclick = () => {
+          session.index += 1;
+          session.answered = false;
+          session.lastCorrect = null;
+          session.userAnswer = "";
+          render();
+        };
+        box.appendChild(nextBtn);
+      }
+
+      const quitBtn = document.createElement("button");
+      quitBtn.className = "secondary-btn";
+      quitBtn.textContent = "나가기";
+      quitBtn.onclick = () => {
+        session = null;
+        render();
+      };
+      box.appendChild(quitBtn);
+
+      container.appendChild(box);
+      if (!session.answered) {
+        setTimeout(() => input.focus(), 50);
+      }
+    }
+
+    function renderResult(container, heading) {
+      const box = document.createElement("div");
+      box.className = "quiz-box";
+      box.style.textAlign = "center";
+      const total = session.pool.length;
+      const pct = Math.round((session.score / total) * 100);
+      box.innerHTML = `
+        <div style="font-size:15px;color:var(--muted);font-weight:700;">${heading}</div>
+        <div class="result-score">${session.score} / ${total}</div>
+        <div style="font-size:14px;color:var(--muted);margin-bottom:10px;">정답률 ${pct}% · ${session.wrong.length > 0 ? `${session.wrong.length}개 오답노트에 저장됐어요.` : "완벽해요! 🎉"}</div>
+      `;
+
+      if (session.wrong.length > 0) {
+        const retryWrong = document.createElement("button");
+        retryWrong.className = "primary-btn";
+        retryWrong.textContent = `방금 틀린 ${session.wrong.length}개 다시 풀기`;
+        const kind = session.kind;
+        const dir = session.dir;
+        retryWrong.onclick = () => startSession(kind, dir, "wrong");
+        box.appendChild(retryWrong);
+      }
+
+      const back = document.createElement("button");
+      back.className = session.wrong.length > 0 ? "secondary-btn" : "primary-btn";
+      back.textContent = "퀴즈 목록으로";
+      back.onclick = () => {
+        session = null;
+        render();
+      };
+      box.appendChild(back);
+      container.appendChild(box);
+    }
+
+    function renderQuiz(container, set, prog) {
+      if (!session) {
+        renderModeMenu(container, set, prog);
+        return;
+      }
+      if (session.kind === "memorize") renderMemorize(container);
+      else if (session.kind === "recall") renderRecall(container);
+      else renderSpell(container);
     }
 
     function renderWrong(container, set, prog) {
@@ -912,7 +1403,7 @@
       if (words.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty-box";
-        empty.innerHTML = "<h3>오답노트가 비어 있어요</h3><p>퀴즈에서 틀린 단어가 자동으로 여기에 모여요.</p>";
+        empty.innerHTML = "<h3>오답노트가 비어 있어요</h3><p>리콜이나 스펠에서 틀린 단어가 자동으로 여기에 모여요.</p>";
         container.appendChild(empty);
         return;
       }
@@ -920,10 +1411,15 @@
       const toolbar = document.createElement("div");
       toolbar.className = "toolbar";
 
-      const quizBtn = document.createElement("button");
-      quizBtn.className = "pill-btn active";
-      quizBtn.textContent = `오답 ${words.length}개 다시 풀기`;
-      quizBtn.onclick = () => startQuiz("en2ko", "wrong");
+      const recallBtn = document.createElement("button");
+      recallBtn.className = "pill-btn active";
+      recallBtn.textContent = `오답 리콜 (${words.length})`;
+      recallBtn.onclick = () => startSession("recall", "ko2en", "wrong");
+
+      const spellBtn = document.createElement("button");
+      spellBtn.className = "pill-btn active";
+      spellBtn.textContent = `오답 스펠 (${words.length})`;
+      spellBtn.onclick = () => startSession("spell", "ko2en", "wrong");
 
       const clearBtn = document.createElement("button");
       clearBtn.className = "pill-btn";
@@ -932,7 +1428,7 @@
         if (confirm("이 세트의 오답노트를 모두 비울까요?")) clearWrong();
       };
 
-      toolbar.append(quizBtn, clearBtn);
+      toolbar.append(recallBtn, spellBtn, clearBtn);
       container.appendChild(toolbar);
 
       const list = document.createElement("div");
@@ -967,8 +1463,9 @@
       if (!currentSetId && data.sets.length > 0) currentSetId = data.sets[0].id;
       select.value = currentSetId;
       select.onchange = () => {
+        stopAutoPlay();
         currentSetId = select.value;
-        quizState = null;
+        session = null;
         revealedNos.clear();
         render();
       };
@@ -976,6 +1473,7 @@
 
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.onclick = () => {
+        stopAutoPlay();
         activeTab = btn.dataset.tab;
         updateTabs();
         render();
